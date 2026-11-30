@@ -143,12 +143,13 @@ export function buildAppBlueprint(prompt: string): {
   models: { name: string; fields: string[] }[];
   stack: string[];
 } {
-  const nameGuess =
+  const cleaned =
     prompt
       .split(/[.!?\n]/)[0]
       ?.replace(/^(build|create|make|i want|an?)\s+/i, "")
-      .trim()
-      .slice(0, 48) || "Untitled App";
+      .trim() || "Untitled App";
+  const words = cleaned.split(/\s+/).slice(0, 5).join(" ");
+  const nameGuess = words.length > 42 ? `${words.slice(0, 39).trim()}…` : words;
 
   return {
     name: nameGuess.replace(/^\w/, (c) => c.toUpperCase()),

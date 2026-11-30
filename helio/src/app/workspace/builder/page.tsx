@@ -80,11 +80,12 @@ export default function BuilderPage() {
           />
           <button
             type="button"
-            className="btn btn-primary mt-4"
+            className="btn btn-primary mt-4 min-w-[11rem]"
             onClick={generate}
             disabled={pending}
+            aria-busy={pending}
           >
-            {pending ? "Forging blueprint…" : "Generate blueprint"}
+            {pending ? "Forging…" : "Generate blueprint"}
           </button>
 
           <div className="mt-8">

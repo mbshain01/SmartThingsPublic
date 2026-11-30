@@ -5,6 +5,62 @@ import type { Helper } from "@/lib/helpers";
 
 type Msg = { id: string; role: string; content: string };
 
+function renderInline(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|_[^_]+_)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("_") && part.endsWith("_")) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
+function MessageBody({ content }: { content: string }) {
+  const blocks = content.split(/\n{2,}/);
+  return (
+    <div className="space-y-2">
+      {blocks.map((block, i) => {
+        const lines = block.split("\n");
+        if (lines.every((l) => /^\d+\.\s/.test(l.trim()) || l.trim() === "")) {
+          return (
+            <ol key={i} className="list-decimal space-y-1 pl-5">
+              {lines
+                .filter((l) => l.trim())
+                .map((l, j) => (
+                  <li key={j}>{renderInline(l.replace(/^\d+\.\s/, ""))}</li>
+                ))}
+            </ol>
+          );
+        }
+        return (
+          <div key={i} className="space-y-1">
+            {lines.map((line, j) => {
+              if (line.startsWith("### ")) {
+                return (
+                  <p key={j} className="font-semibold">
+                    {renderInline(line.slice(4))}
+                  </p>
+                );
+              }
+              if (line.startsWith("- ")) {
+                return (
+                  <p key={j} className="pl-3">
+                    • {renderInline(line.slice(2))}
+                  </p>
+                );
+              }
+              return <p key={j}>{renderInline(line)}</p>;
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function HelperChat({ helper }: { helper: Helper }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -101,13 +157,13 @@ export function HelperChat({ helper }: { helper: Helper }) {
               className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
             >
               <div
-                className={`chat-bubble markdownish max-w-[min(42rem,92%)] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                className={`chat-bubble max-w-[min(42rem,92%)] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   m.role === "user"
                     ? "bg-[var(--ink)] text-[var(--lime)]"
                     : "border border-[var(--line)] bg-white text-[var(--ink)]"
                 }`}
               >
-                {m.content}
+                <MessageBody content={m.content} />
               </div>
             </div>
           ))
