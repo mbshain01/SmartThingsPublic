@@ -1,0 +1,212 @@
+:root {
+  color: #f3e6d4;
+  background: #1a120e;
+  font-family: "Nunito Sans", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(201, 120, 74, 0.18), transparent 32%),
+    #1a120e;
+}
+
+button, input { font: inherit; }
+
+button {
+  border: 1px solid #5a463a;
+  background: #31261f;
+  color: #f3e6d4;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover { border-color: #c9784a; }
+
+button.primary, .chip.on, .nav-btn.on {
+  background: #c9784a;
+  border-color: #c9784a;
+  color: #1a120e;
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  font-family: Fraunces, Georgia, serif;
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+p { margin: 0 0 0.8rem; }
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #e8a06a;
+  margin-bottom: 0.4rem;
+}
+
+.lede { max-width: 40rem; color: #d9c7b0; font-size: 1.1rem; }
+
+.welcome {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.choice-grid, .card-grid, .rhythm-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.choice-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1.5rem 0; }
+.card-grid, .rhythm-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.choice, .card, .metro, .lesson {
+  background: #241c17;
+  border: 1px solid #3d3028;
+  border-radius: 18px;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  text-align: left;
+  border-radius: 18px;
+  padding: 1.1rem;
+}
+
+.choice span, .hint, figcaption, .hand-toggle { color: #cbb8a4; }
+
+.hand-toggle {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.app-shell { min-height: 100vh; }
+
+.topbar, .nav, .workspace {
+  width: min(1180px, calc(100% - 1.5rem));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0 0.6rem;
+}
+
+.top-actions, .metro-controls, .choice-row, .sig-row, .string-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 0.8rem;
+}
+
+.nav-btn { white-space: nowrap; }
+
+.workspace { display: grid; gap: 1rem; padding-bottom: 2rem; min-width: 0; }
+.workspace.with-metro { grid-template-columns: minmax(0, 1fr) 280px; }
+
+.lesson, .metro, .card { padding: 1.1rem; }
+.lesson { min-width: 0; }
+.metro-page .metro { background: transparent; border: 0; padding: 0; }
+
+.stack { display: grid; gap: 0.9rem; }
+
+.steps { margin: 0; padding-left: 1.2rem; }
+.steps li { margin-bottom: 0.4rem; }
+
+.string-pill { border-radius: 14px; }
+
+.staff-figure { margin: 0; }
+.staff { width: 100%; height: auto; display: block; }
+.staff-compact { max-width: 280px; }
+.fretboard-scroll { overflow-x: auto; padding-bottom: 0.4rem; }
+.stack, .card, .quiz, .lesson, .fretboard-scroll { max-width: 100%; min-width: 0; }
+.fretboard-scroll { width: 100%; }
+.fretboard { min-width: 700px; }
+.fret-note { font-size: 12px; }
+input[type="range"] { accent-color: #c9784a; }
+.metro-controls { margin-bottom: 0.7rem; }
+.clef { font-family: "Noto Music", serif; font-size: 42px; fill: #2a2118; }
+.accidental, .staff-label, .chord-title, .chord-mark, .finger-num, .fret-note, .string-label, .fret-caption {
+  font-family: "Nunito Sans", sans-serif;
+}
+.accidental { font-size: 16px; fill: #2a2118; }
+.staff-label { font-size: 12px; fill: #5c4a3d; }
+figcaption { margin-top: 0.4rem; font-size: 0.92rem; }
+
+.chord-diagram, .fretboard { width: 100%; max-width: 640px; height: auto; display: block; }
+.chord-diagram { max-width: 220px; background: #f6f0e6; border-radius: 16px; }
+.chord-title { font-size: 16px; font-weight: 700; fill: #2a2118; }
+.chord-mark { font-size: 14px; fill: #2a2118; }
+.finger-num { font-size: 11px; font-weight: 700; fill: #1a120e; }
+
+.string-label, .fret-caption { fill: #f3e6d4; font-size: 12px; }
+.fret-note { fill: #f6f0e6; font-size: 12px; font-weight: 700; pointer-events: none; }
+.fret-hit { cursor: pointer; }
+
+.chord-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.finger-list { margin: 0; padding-left: 1.1rem; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #3d3028; }
+
+.metro-head, .beat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.beat-row { justify-content: flex-start; margin: 0.8rem 0; }
+.beat {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3d3028;
+  display: inline-block;
+}
+.beat.on { background: #e8a06a; transform: scale(1.15); }
+
+.slider-label { display: grid; gap: 0.3rem; margin-bottom: 0.7rem; }
+.chip { padding: 0.4rem 0.75rem; }
+
+.result { font-weight: 700; }
+.result.good { color: #9dcc8a; }
+
+.metro-dock { position: sticky; top: 0.8rem; align-self: start; }
+
+@media (max-width: 860px) {
+  .workspace.with-metro, .chord-layout { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .metro-dock { position: static; }
+}
