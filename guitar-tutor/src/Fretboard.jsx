@@ -10,12 +10,12 @@ export default function Fretboard({
 }) {
   const strings = [...openStrings(instrument)].reverse()
   const frets = [0, 1, 2, 3, 4, 5]
-  const width = 700
-  const height = instrument === 'bass' ? 168 : 210
-  const left = 108
-  const top = 28
-  const fretW = 88
-  const stringGap = instrument === 'bass' ? 32 : 26
+  const width = 600
+  const left = 100
+  const top = 30
+  const fretW = 90
+  const stringGap = 38
+  const height = top + stringGap * (strings.length - 1) + 62
 
   const yFor = (index) => {
     const visual = leftHanded ? strings.length - 1 - index : index
@@ -23,15 +23,15 @@ export default function Fretboard({
   }
   const nutX = leftHanded ? left + fretW * 5 : left - 10
   const xForFret = (fret) => {
-    if (!leftHanded) return fret === 0 ? left - 36 : left + (fret - 0.5) * fretW
+    if (!leftHanded) return fret === 0 ? left - 32 : left + (fret - 0.5) * fretW
     return fret === 0 ? left + fretW * 5 + 28 : left + (5.5 - fret) * fretW
   }
   const xForWire = (fret) => (leftHanded ? left + (5 - fret) * fretW : left + fret * fretW)
 
   return (
-    <svg className="fretboard" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Guitar fretboard, frets 0 through 5">
+    <svg className="fretboard" viewBox={`0 0 ${width} ${height}`} role="group" aria-label="Guitar fretboard, frets 0 through 5">
       <rect x="0" y="0" width={width} height={height} rx="16" fill="#3a2a22" />
-      <rect x={left} y={top - 16} width={fretW * 5 + 8} height={stringGap * (strings.length - 1) + 32} fill="#5a3b2a" />
+      <rect x={left} y={top - 16} width={fretW * 5} height={stringGap * (strings.length - 1) + 32} fill="#5a3b2a" />
       <rect x={nutX} y={top - 18} width="12" height={stringGap * (strings.length - 1) + 36} fill="#efe4d4" />
       {frets.slice(1).map((fret) => (
         <line
@@ -80,7 +80,8 @@ export default function Fretboard({
                   className="fret-hit"
                   onClick={() => onSelect && onSelect({ string: open.string, fret, open, note })}
                 >
-                  <circle cx={x} cy={y} r="13" fill={miss ? '#b3261e' : active || lit ? '#c9784a' : 'rgba(26,18,14,0.35)'}
+                  <circle cx={x} cy={y} r="19" fill="transparent" />
+                  <circle cx={x} cy={y} r="15" fill={miss ? '#b3261e' : active || lit ? '#c9784a' : 'rgba(26,18,14,0.35)'}
                     stroke={miss ? '#ffd6d2' : 'none'}
                     strokeWidth="2"
                     strokeDasharray="3 2"
@@ -96,11 +97,11 @@ export default function Fretboard({
           </g>
         )
       })}
-      <text x={leftHanded ? width - 48 : left + 8} y={height - 8} className="fret-caption">
+      <text x={leftHanded ? width - 48 : left + 8} y={height - 10} className="fret-caption">
         Nut
       </text>
       {selected && (
-        <text x={width - 16} y={height - 8} textAnchor="end" className="fret-caption">
+        <text x={width - 16} y={height - 10} textAnchor="end" className="fret-caption">
           {selected.fret === 0
             ? `Open ${selected.note.name}`
             : `${selected.note.name}, finger ${fingerForFret(selected.fret) ?? 'shift'}`}

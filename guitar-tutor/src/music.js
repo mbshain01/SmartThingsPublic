@@ -65,14 +65,67 @@ export function writtenPitch(instrument, sounding) {
 
 let audioCtx
 
+// Safari mutes web audio in silent mode unless the session is set for playback.
+export function setAudioSession(type) {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = type
+  } catch {
+    // Older browsers keep their default audio behavior.
+  }
+}
+
 export function getAudioContext() {
-  if (!audioCtx) audioCtx = new AudioContext()
+  if (!audioCtx || audioCtx.state === 'closed') {
+    setAudioSession('playback')
+    const Ctx = window.AudioContext || window.webkitAudioContext
+    audioCtx = new Ctx()
+  }
   return audioCtx
 }
 
-export async function playTone(frequency, duration = 0.7) {
+// iPadOS can leave audio 'interrupted' after the app is backgrounded.
+export async function resumeAudio() {
   const ctx = getAudioContext()
-  if (ctx.state === 'suspended') await ctx.resume()
+  if (ctx.state !== 'running') await ctx.resume()
+  return ctx
+}
+
+let locks = 0
+let lock = null
+async function acquireLock() {
+  if (!locks || lock || !navigator.wakeLock || document.visibilityState !== 'visible') return
+  try {
+    const next = await navigator.wakeLock.request('screen')
+    if (!locks || lock) return next.release()
+    lock = next
+    next.addEventListener('release', () => {
+      if (lock === next) lock = null
+    })
+  } catch {
+    // The screen may sleep normally when a wake lock is refused.
+  }
+}
+
+// Keeps the screen on while practicing. Returns a release function.
+export function keepAwake() {
+  locks += 1
+  document.addEventListener('visibilitychange', acquireLock)
+  acquireLock()
+  let released = false
+  return () => {
+    if (released) return
+    released = true
+    locks -= 1
+    if (!locks) {
+      document.removeEventListener('visibilitychange', acquireLock)
+      lock?.release().catch(() => {})
+      lock = null
+    }
+  }
+}
+
+export async function playTone(frequency, duration = 0.7) {
+  const ctx = await resumeAudio()
   const now = ctx.currentTime
   const osc = ctx.createOscillator()
   const gain = ctx.createGain()

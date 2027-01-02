@@ -1,4 +1,4 @@
-import { getAudioContext } from './music.js'
+import { getAudioContext, keepAwake, resumeAudio } from './music.js'
 
 export class MetronomeEngine {
   constructor() {
@@ -29,6 +29,7 @@ export class MetronomeEngine {
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
     osc.frequency.value = accent ? 1280 : 860
+    if (this.volume < 0.002) return
     gain.gain.setValueAtTime(this.volume, time)
     gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045)
     osc.connect(gain)
@@ -53,9 +54,9 @@ export class MetronomeEngine {
   }
 
   async start() {
-    const ctx = getAudioContext()
-    if (ctx.state === 'suspended') await ctx.resume()
+    const ctx = await resumeAudio()
     this.stop()
+    this.release = keepAwake()
     this.playing = true
     this.beat = 0
     this.nextNoteTime = ctx.currentTime + 0.06
@@ -64,6 +65,7 @@ export class MetronomeEngine {
   }
 
   stop() {
+    this.release?.()
     this.playing = false
     if (this.timer) {
       window.clearInterval(this.timer)

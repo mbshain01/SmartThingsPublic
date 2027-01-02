@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Fretboard from './Fretboard.jsx'
 import Staff from './Staff.jsx'
 import { coach, exercisePool, pickNext, placement, positions, record, staffSpot, tuningTip } from './coach.js'
-import { getAudioContext, openStrings, playTone } from './music.js'
+import { getAudioContext, keepAwake, openStrings, playTone, setAudioSession } from './music.js'
 import { NoteTracker, describePitch, detectPitch, freqOf, fullName, nameOf, rms } from './pitch.js'
 
 const LEVELS = [
@@ -20,9 +20,17 @@ function loadStats(key) {
   }
 }
 
+function endSession(s) {
+  clearInterval(s.timer)
+  s.stream?.getTracks().forEach((t) => t.stop())
+  s.source?.disconnect()
+  s.release?.()
+  setAudioSession('playback')
+}
+
 function micError(err) {
   if (err?.name === 'NotAllowedError' || err?.name === 'SecurityError')
-    return 'Microphone access was blocked. Allow the microphone in your browser settings and try again, or tap the note you played on the fretboard below.'
+    return 'Microphone access was blocked. Allow the microphone in your browser settings (on iPad, tap the page menu in the Safari address bar) and try again, or tap the note you played on the fretboard below.'
   if (err?.name === 'NotFoundError') return 'No microphone was found. Connect one, or tap the note you played on the fretboard below.'
   return 'The microphone could not start. Try again, or tap the note you played on the fretboard below.'
 }
@@ -73,11 +81,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
   function stop() {
     const s = session.current
     session.current = null
-    if (s) {
-      clearInterval(s.timer)
-      s.stream?.getTracks().forEach((t) => t.stop())
-      s.source?.disconnect()
-    }
+    if (s) endSession(s)
     setListening(false)
     setLive(null)
   }
@@ -87,11 +91,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
       clearTimeout(advance.current)
       const s = session.current
       session.current = null
-      if (s) {
-        clearInterval(s.timer)
-        s.stream?.getTracks().forEach((t) => t.stop())
-        s.source?.disconnect()
-      }
+      if (s) endSession(s)
     },
     [],
   )
@@ -149,6 +149,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
     session.current = s
     try {
       const ctx = getAudioContext()
+      setAudioSession('play-and-record')
       ctx.resume().catch(() => {})
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
@@ -158,6 +159,8 @@ export default function ListenLesson({ instrument, leftHanded }) {
         return
       }
       s.stream = stream
+      ctx.resume().catch(() => {})
+      s.release = keepAwake()
       s.source = ctx.createMediaStreamSource(stream)
       const analyser = ctx.createAnalyser()
       analyser.fftSize = bass ? 8192 : 4096
@@ -176,6 +179,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
       }, 60)
       setListening(true)
     } catch (err) {
+      endSession(s)
       if (session.current === s) session.current = null
       setError(micError(err))
       setManual(true)
@@ -196,7 +200,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
   useEffect(() => {
     const box = boardRef.current
     if (!box || !marked || box.scrollWidth <= box.clientWidth) return
-    const x = leftHanded ? (target.fret ? 108 + (5.5 - target.fret) * 88 : 576) : target.fret ? 108 + (target.fret - 0.5) * 88 : 72
+    const x = leftHanded ? (target.fret ? 100 + (5.5 - target.fret) * 90 : 578) : target.fret ? 100 + (target.fret - 0.5) * 90 : 68
     box.scrollLeft = Math.max(0, x - box.clientWidth / 2)
   }, [marked, target, leftHanded])
 

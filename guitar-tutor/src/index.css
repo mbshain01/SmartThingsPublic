@@ -145,7 +145,7 @@ p { margin: 0 0 0.8rem; }
 .fretboard-scroll { overflow-x: auto; padding-bottom: 0.4rem; }
 .stack, .card, .quiz, .lesson, .fretboard-scroll { max-width: 100%; min-width: 0; }
 .fretboard-scroll { width: 100%; }
-.fretboard { min-width: 700px; }
+.fretboard { min-width: 600px; max-width: 820px; }
 .fret-note { font-size: 12px; }
 input[type="range"] { accent-color: #c9784a; }
 .metro-controls { margin-bottom: 0.7rem; }
@@ -224,3 +224,10 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #3d3
 .listen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
 .listen-grid .quiz .metro-controls { margin-top: 0.8rem; }
 .quiz button:disabled { opacity: 0.45; cursor: default; }
+button, .fret-hit { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+button:focus-visible { outline: 2px solid #f3e6d4; outline-offset: 2px; }
+@media (pointer: coarse) {
+  button, .chip { min-height: 44px; min-width: 44px; }
+  input[type="range"] { height: 36px; }
+  input[type="checkbox"] { width: 22px; height: 22px; }
+}
