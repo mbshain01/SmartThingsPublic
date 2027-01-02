@@ -47,6 +47,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
   const session = useRef(null)
   const muteUntil = useRef(0)
   const advance = useRef(null)
+  const boardRef = useRef(null)
   const answerRef = useRef(null)
   const statsRef = useRef(stats)
   const missedRef = useRef(false)
@@ -189,6 +190,15 @@ export default function ListenLesson({ instrument, leftHanded }) {
 
   const written = staffSpot(target.midi, clef)
   const showBoard = lesson || hint || manual || done
+  const marked = Boolean(lesson || hint || done)
+
+  // Keep the target in view when the neck is wider than the screen.
+  useEffect(() => {
+    const box = boardRef.current
+    if (!box || !marked || box.scrollWidth <= box.clientWidth) return
+    const x = leftHanded ? (target.fret ? 108 + (5.5 - target.fret) * 88 : 576) : target.fret ? 108 + (target.fret - 0.5) * 88 : 72
+    box.scrollLeft = Math.max(0, x - box.clientWidth / 2)
+  }, [marked, target, leftHanded])
 
   return (
     <article className="stack">
@@ -212,6 +222,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
         ))}
       </div>
 
+      <div className="listen-grid">
       <section className="card">
         <div className="metro-controls">
           <button type="button" className="primary" onClick={listening ? stop : start}>
@@ -263,6 +274,8 @@ export default function ListenLesson({ instrument, leftHanded }) {
         </div>
       </section>
 
+      </div>
+
       {lesson && (
         <section className="card coach" aria-live="polite">
           <p className="eyebrow">Coach</p>
@@ -285,7 +298,7 @@ export default function ListenLesson({ instrument, leftHanded }) {
             {lesson?.guess && <span><i className="miss" />Likely spot you played</span>}
             {manual && <span>Tap the note you played.</span>}
           </div>
-          <div className="fretboard-scroll">
+          <div className="fretboard-scroll" ref={boardRef}>
             <Fretboard
               instrument={instrument}
               leftHanded={leftHanded}

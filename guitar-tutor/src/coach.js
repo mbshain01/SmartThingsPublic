@@ -89,7 +89,7 @@ export function coach(strings, target, heard, clef) {
   const lines = []
   let headline
   if (steps % 12 === 0) {
-    headline = `Right note name, ${diff > 0 ? 'an octave too high' : 'an octave too low'}.`
+    headline = `Right note name, ${steps === 12 ? 'an octave' : `${steps / 12} octaves`} too ${diff > 0 ? 'high' : 'low'}.`
     lines.push(`You played ${got}, but in a ${diff > 0 ? 'higher' : 'lower'} register than the one written.`)
   } else {
     headline = `I heard ${got}. The target is ${want}.`

@@ -221,3 +221,6 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #3d3
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; background: #c9784a; }
 .legend i.miss { background: #b3261e; outline: 2px dashed #ffd6d2; }
 .chip:disabled { opacity: 0.45; cursor: default; }
+.listen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+.listen-grid .quiz .metro-controls { margin-top: 0.8rem; }
+.quiz button:disabled { opacity: 0.45; cursor: default; }
