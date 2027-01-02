@@ -29,6 +29,8 @@ function endSession(s) {
 }
 
 function micError(err) {
+  if (err?.name === 'NotAllowedError' && window.Capacitor?.isNativePlatform?.())
+    return 'Microphone access is off. Turn it on in the Settings app under Fret Lesson, or tap the note you played on the fretboard below.'
   if (err?.name === 'NotAllowedError' || err?.name === 'SecurityError')
     return 'Microphone access was blocked. Allow the microphone in your browser settings (on iPad, tap the page menu in the Safari address bar) and try again, or tap the note you played on the fretboard below.'
   if (err?.name === 'NotFoundError') return 'No microphone was found. Connect one, or tap the note you played on the fretboard below.'
