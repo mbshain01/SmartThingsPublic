@@ -13,8 +13,8 @@
     "ios:sync": "npm run build && cap sync ios"
   },
   "dependencies": {
-    "@capacitor/core": "^9.2.1",
-    "@capacitor/ios": "^9.2.1",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/ios": "^8.7.2",
     "@fontsource/fraunces": "^6.0.4",
     "@fontsource/noto-music": "^6.0.1",
     "@fontsource/nunito-sans": "^6.0.2",
