@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ListenLesson from './ListenLesson.jsx'
 import ChordDiagram from './ChordDiagram.jsx'
 import Fretboard from './Fretboard.jsx'
 import MetronomePanel from './MetronomePanel.jsx'
@@ -19,6 +20,7 @@ const NAV = [
   { id: 'read', label: 'Read music' },
   { id: 'fingers', label: 'Fingers' },
   { id: 'chords', label: 'Chords' },
+  { id: 'listen', label: 'Listen' },
   { id: 'practice', label: 'Practice' },
   { id: 'metro', label: 'Metronome' },
 ]
@@ -136,6 +138,7 @@ export default function App() {
             {view === 'read' && <ReadLesson instrument={instrument} />}
             {view === 'fingers' && <FingerLesson instrument={instrument} leftHanded={leftHanded} />}
             {view === 'chords' && instrument !== 'bass' && <ChordLesson leftHanded={leftHanded} />}
+            {view === 'listen' && <ListenLesson key={instrument} instrument={instrument} leftHanded={leftHanded} />}
             {view === 'practice' && <PracticeLesson instrument={instrument} leftHanded={leftHanded} />}
           </main>
         )}
@@ -194,6 +197,9 @@ function StartLesson({ instrument, onGo }) {
         </button>
         <button type="button" onClick={() => onGo('read')}>
           Jump to sheet music
+        </button>
+        <button type="button" onClick={() => onGo('listen')}>
+          Practice with the microphone
         </button>
       </div>
     </article>
@@ -303,7 +309,7 @@ function ReadLesson({ instrument }) {
       <div className="rhythm-grid">
         {RHYTHMS.map((rhythm) => (
           <section key={rhythm.id} className="card">
-            <Staff clef={clef} notes={[{ letter: clef === 'bass' ? 'D' : 'B', octave: 4, duration: rhythm.id }]} />
+            <Staff clef={clef} notes={[{ letter: clef === 'bass' ? 'D' : 'B', octave: clef === 'bass' ? 3 : 4, duration: rhythm.id }]} />
             <h3>{rhythm.name}</h3>
             <p>{rhythm.hint}</p>
             <p className="hint">{rhythm.beats} {rhythm.beats === 1 ? 'beat' : 'beats'} in 4/4.</p>

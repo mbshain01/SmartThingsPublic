@@ -6,6 +6,7 @@ export default function Fretboard({
   selected,
   onSelect,
   highlight,
+  wrong,
 }) {
   const strings = [...openStrings(instrument)].reverse()
   const frets = [0, 1, 2, 3, 4, 5]
@@ -71,6 +72,7 @@ export default function Fretboard({
               const note = noteAtFret(open, fret)
               const active = selected && selected.string === open.string && selected.fret === fret
               const lit = highlight && highlight.string === open.string && highlight.fret === fret
+              const miss = wrong && wrong.string === open.string && wrong.fret === fret
               const x = xForFret(fret)
               return (
                 <g
@@ -78,7 +80,11 @@ export default function Fretboard({
                   className="fret-hit"
                   onClick={() => onSelect && onSelect({ string: open.string, fret, open, note })}
                 >
-                  <circle cx={x} cy={y} r="13" fill={active || lit ? '#c9784a' : 'rgba(26,18,14,0.35)'} />
+                  <circle cx={x} cy={y} r="13" fill={miss ? '#b3261e' : active || lit ? '#c9784a' : 'rgba(26,18,14,0.35)'}
+                    stroke={miss ? '#ffd6d2' : 'none'}
+                    strokeWidth="2"
+                    strokeDasharray="3 2"
+                  />
                   {fret !== 0 && (
                     <text x={x} y={y + 4} textAnchor="middle" className="fret-note">
                       {note.name}

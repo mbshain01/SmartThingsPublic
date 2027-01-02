@@ -210,3 +210,14 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #3d3
   .topbar { flex-direction: column; align-items: flex-start; }
   .metro-dock { position: static; }
 }
+
+.heard { font-family: Fraunces, Georgia, serif; font-size: 3rem; line-height: 1.1; margin: 0.4rem 0; }
+.meter { position: relative; height: 10px; max-width: 320px; background: #3d3028; border-radius: 6px; margin: 0.6rem 0; }
+.meter::before { content: ""; position: absolute; left: 50%; top: -4px; width: 2px; height: 18px; background: #9dcc8a; }
+.meter span { position: absolute; top: -3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #e8a06a; }
+.coach { border-color: #b3261e; }
+.coach ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; color: #cbb8a4; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; background: #c9784a; }
+.legend i.miss { background: #b3261e; outline: 2px dashed #ffd6d2; }
+.chip:disabled { opacity: 0.45; cursor: default; }
